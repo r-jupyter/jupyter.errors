@@ -1,36 +1,57 @@
 # jupyter.errors
 
-The R side of R errors as panels in notebooks of the
-[xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel: the message on the
-left, the backtrace on the right, shown by the
-[jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors)
-JupyterLab extension.
+R errors as panels in notebooks of the
+[xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel, from R: the last
+error again, and errors that code catches.
 
 > [!NOTE]
-> This repository holds the anticipated design. There is no code yet. The
-> design is in
-> [r-jupyter/roadmap#18](https://github.com/r-jupyter/roadmap/issues/18).
+> Experimental, and not released. It needs the next release of xeus-r,
+> 1.0.0, and of hera, which are not out yet either.
+
+The error that ends a cell shows as a panel without this package: the kernel
+gives its structure, and the
+[jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors)
+JupyterLab extension shows it, the message and its causes on the left, the
+backtrace on the right.
+
+## The last error, again
+
+```r
+library(jupyter.errors)
+
+last_error()
+```
+
+shows the panel of the last error that ended a cell, with the calls that led
+to it, once the cell has run again or its output is gone. It is known from
+when the package is loaded.
+
+![last_error() in JupyterLab: the panel of the error of an earlier cell, with its message and its backtrace](man/figures/last_error.png)
+
+## Errors that code catches
+
+```r
+for (file in files) {
+  tryCatch(process(file), error = show_error)
+}
+```
+
+`show_error()` shows the panel of each error, and the loop goes on. The
+panel has the calls that led to the error when the error carries them, as
+those of `cli::cli_abort()` and `rlang::abort()` do.
+
+Frontends without the extension show text, as does R outside the kernel.
 
 ## What stays in the kernel
 
-Panels need no R package. xeus-r builds the structure of each uncaught
-error in its error handler, before the stack unwinds, and sends it when the
-extension asks for it. jupyter.errors doesn't copy that code: it gets the
-same structure through the kernel's API, with the `error_data` capability
-([jupyter-xeus/xeus-r#357](https://github.com/jupyter-xeus/xeus-r/pull/357)),
-by way of [hera](https://github.com/r-jupyter/hera).
+xeus-r builds the structure of errors, while the calls that led to them are
+on the stack. This package gets it through
+[`hera::error_data()`](https://github.com/r-jupyter/hera), without a copy of
+that code. The design is in
+[r-jupyter/roadmap#18](https://github.com/r-jupyter/roadmap/issues/18).
 
-## Anticipated design
+## Installation
 
-- **Tracebacks:** `last_error()` shows the last error's panel again, with
-  its full trace.
-- **Caught conditions as panels**, for example
-  `tryCatch(..., error = show_error)`.
-- **Declare itself** as the Errors feature of
-  [`jupyter`](https://github.com/r-jupyter/jupyter), with the
-  `Config/jupyter/*` fields, so that `jupyter_sitrep()` reports it from
-  here rather than from `jupyter` itself.
-
-## License
-
-MIT, see [LICENSE.md](LICENSE.md).
+```r
+pak::pak("r-jupyter/jupyter.errors")
+```

@@ -1,0 +1,36 @@
+Package: jupyter.errors
+Title: R Errors as Panels in 'Jupyter'
+Version: 0.0.0.9000
+Authors@R: c(
+    person("Romain", "François", email = "romain@tada.science",
+        role = c("aut", "cre")),
+    person("tada.science", role = "cph")
+  )
+Description: Show R errors as panels in 'Jupyter' frontends, such as
+    'JupyterLab', from R code running in the 'xeus-r' kernel: the last
+    error again, with the calls that led to it, and errors that code
+    catches. The kernel gives the structure of errors, and a frontend
+    extension shows it. Elsewhere, errors are shown as text.
+License: MIT + file LICENSE
+URL: https://github.com/r-jupyter/jupyter.errors
+BugReports: https://github.com/r-jupyter/jupyter.errors/issues
+Encoding: UTF-8
+Depends:
+    R (>= 4.5.0)
+Imports:
+    cli,
+    hera (>= 1.0.0),
+    rlang
+Suggests:
+    jsonlite,
+    testthat (>= 3.0.0),
+    withr
+Remotes:
+    r-jupyter/hera
+Config/testthat/edition: 3
+Config/jupyter/feature: Errors
+Config/jupyter/capability: r-jupyter.errors
+Config/jupyter/protocols: 1
+Config/jupyter/extension: jupyterlab-r-errors
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.2

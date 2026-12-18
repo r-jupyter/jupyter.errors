@@ -54,10 +54,11 @@ errors_record <- function() {
   }
   the$stop <- list(
     hera::on_uncaught_error(function(cnd) {
-      the$last_error <- new_jupyter_error(hera::error_data(cnd))
-    }),
-    hera::on_cell_parse_error(function(cnd, code) {
-      the$last_error <- parse_error(cnd)
+      the$last_error <- if (inherits(cnd, "xeusr_parse_error")) {
+        parse_error(cnd)
+      } else {
+        new_jupyter_error(hera::error_data(cnd))
+      }
     })
   )
   invisible()
@@ -72,7 +73,8 @@ errors_stop <- function() {
   invisible()
 }
 
-# The call of a parse error is the kernel's, to parse(): it says nothing
+# The kernel signals the error of a cell that R can't parse with the class
+# xeusr_parse_error. Its call is the kernel's, to parse(): it says nothing
 # about the cell.
 parse_error <- function(cnd) {
   cnd["call"] <- list(NULL)

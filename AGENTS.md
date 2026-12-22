@@ -43,5 +43,5 @@ checks it.
   that led to it are on the stack. It doesn't keep the condition, nor the
   environments it may hold.
 - It must load and work outside a kernel, where errors are text.
-- `R (>= 4.5.0)` in DESCRIPTION and the oldest R in
+- `R (>= 4.6.0)` in DESCRIPTION and the oldest R in
   `.github/workflows/R-CMD-check.yaml` change together.

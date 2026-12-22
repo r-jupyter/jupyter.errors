@@ -1,4 +1,4 @@
-# jupyter.errors
+# jupyter.errors <img src="man/figures/logo.png" align="right" height="139" alt="" />
 
 R errors as panels in notebooks of the
 [xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel, from R: the last

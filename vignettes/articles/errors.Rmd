@@ -1,0 +1,141 @@
+---
+title: "Errors as panels"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
+
+figure <- function(name, alt) {
+  jupyter.pkgdown::jupyterlab_screenshot(
+    paste0("figures/", name, "-light.png"),
+    dark = paste0("figures/", name, "-dark.png"),
+    alt = alt
+  )
+}
+```
+
+In JupyterLab, R errors can show as panels: the message on the left, and the
+calls that led to the error on the right.
+
+```{r, echo = FALSE, eval = TRUE}
+figure(
+  "cli",
+  "A cell that calls read_station(\"lyon.csv\"), and its error as a panel. On the left, the message and its two bullets, with the argument and the function in colour. On the right, the backtrace, with the cell and the line of the call"
+)
+```
+
+Two pieces make this work, and each is useful without the other:
+
+- [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors), a
+  JupyterLab extension, shows the errors that end a cell as panels. The
+  [xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel, 1.0.0 or later,
+  gives it their structure: no R package is needed.
+- jupyter.errors, this package, shows errors from R: the last one again, and
+  those that code catches.
+
+Neither is released yet. Their READMEs say how to install them.
+
+## Reading a panel
+
+The message keeps the structure that its author gave it, with
+[cli](https://cli.r-lib.org) or [rlang](https://rlang.r-lib.org): bullets have
+their own lines, and arguments, functions and values their colours.
+
+When an error has a cause, each has its own header. Here dplyr says which
+argument of `mutate()` failed, and R why, a typo:
+
+```{r, echo = FALSE, eval = TRUE}
+figure(
+  "chain",
+  "The error of a dplyr pipeline as a panel. On the left, Error in mutate(), then Caused by error: object 'heigth' not found. On the right, a backtrace of two calls, and a link, Show all 9 frames"
+)
+```
+
+The backtrace has only the calls that lead from the cell to the error. Those
+written in the notebook come with their place, such as `In [2], line 12`.
+**Show all frames** gives the whole tree, for when the problem is deeper:
+
+```{r, echo = FALSE, eval = TRUE}
+figure(
+  "frames",
+  "The same panel after a click on Show all 9 frames: the calls inside dplyr, indented as a tree"
+)
+```
+
+## The last error, again
+
+Run the cell again, or clear its output, and the error is gone. `last_error()`
+brings it back:
+
+```{r}
+library(jupyter.errors)
+
+last_error()
+```
+
+```{r, echo = FALSE, eval = TRUE}
+figure(
+  "last",
+  "A cell with last_error(), which shows the panel of the dplyr error again"
+)
+```
+
+It knows the last error that ended a cell since the package was loaded, so
+attach jupyter.errors at the top of the notebook.
+
+## Errors that code catches
+
+A loop over files should not stop at the first one that is missing, but you want
+to know about it. Give `show_error()` to `tryCatch()`:
+
+```{r}
+for (file in c("lyon.csv", "nantes.csv")) {
+  tryCatch(read_station(file), error = show_error)
+  message("Done with ", file)
+}
+```
+
+```{r, echo = FALSE, eval = TRUE}
+figure(
+  "loop",
+  "The output of the loop: a panel for lyon.csv, Done with lyon.csv, a panel for nantes.csv, Done with nantes.csv"
+)
+```
+
+Each error has its panel, and the loop goes on. The backtrace is there when the
+error carries it, as those of `cli::cli_abort()` and `rlang::abort()` do. Those of
+`stop()` don't.
+
+## Without the extension
+
+Where the extension isn't installed, the kernel sends nothing more than usual, and
+errors show as text, as in R's console:
+
+```{r, echo = FALSE, eval = TRUE}
+figure(
+  "text",
+  "The error of read_station(\"lyon.csv\") as text, with the message and its bullets"
+)
+```
+
+`last_error()` and `show_error()` show text there too.
+
+With the extension, `options(xeusr.error_data = FALSE)` goes back to text for the
+errors that end a cell. Panels are saved with the notebook, and come back when it
+is opened again.
+
+## How the two sides meet
+
+| Feature | Errors |
+| --- | --- |
+| R side | xeus-r, 1.0.0 or later, and jupyter.errors |
+| JupyterLab extension | [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) |
+| Capability | `r-jupyter.errors` |
+| Protocols | 1 |
+
+`jupyter::jupyter_sitrep()` says whether errors show as panels in the current
+notebook.
+
+The structure of errors, and how the extension asks the kernel for it, are in the
+extension's
+[design](https://github.com/r-jupyter/jupyterlab-r-errors/blob/main/docs/design.md).

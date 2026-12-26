@@ -12,7 +12,7 @@ Description: Show R errors as panels in 'Jupyter' frontends, such as
     catches. The kernel gives the structure of errors, and a frontend
     extension shows it. Elsewhere, errors are shown as text.
 License: MIT + file LICENSE
-URL: https://github.com/r-jupyter/jupyter.errors
+URL: https://paon.science/jupyter.errors/, https://github.com/r-jupyter/jupyter.errors
 BugReports: https://github.com/r-jupyter/jupyter.errors/issues
 Encoding: UTF-8
 Depends:
@@ -27,6 +27,7 @@ Suggests:
     withr
 Remotes:
     r-jupyter/hera
+Config/Needs/website: r-jupyter/jupyter.pkgdown
 Config/testthat/edition: 3
 Config/jupyter/feature: Errors
 Config/jupyter/capability: r-jupyter.errors

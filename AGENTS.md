@@ -14,6 +14,9 @@ shows them. Design:
 - `R/last_error.R`: `last_error()`, and the handlers that record errors,
   registered when the package is loaded.
 - `R/show_error.R`: `show_error()`, for conditions that code caught.
+- `vignettes/articles/errors.Rmd`: the article of the website. Its figures are
+  the cells of a notebook, in JupyterLab's light and dark themes, at twice the
+  pixel density.
 - `R/error.R`: the `jupyter_error` class: the structure of an error, shown
   as a panel or as text.
 

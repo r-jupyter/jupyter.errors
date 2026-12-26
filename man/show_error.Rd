@@ -33,5 +33,5 @@ for (x in list(1, "a", 3)) {
 }
 }
 \seealso{
-\code{\link[rlang:last_error]{last_error()}} for the error that ended a cell.
+\code{\link[=last_error]{last_error()}} for the error that ended a cell.
 }

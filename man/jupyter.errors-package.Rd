@@ -6,11 +6,14 @@
 \alias{jupyter.errors-package}
 \title{jupyter.errors: R Errors as Panels in 'Jupyter'}
 \description{
+\if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
+
 Show R errors as panels in 'Jupyter' frontends, such as 'JupyterLab', from R code running in the 'xeus-r' kernel: the last error again, with the calls that led to it, and errors that code catches. The kernel gives the structure of errors, and a frontend extension shows it. Elsewhere, errors are shown as text.
 }
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://paon.science/jupyter.errors/}
   \item \url{https://github.com/r-jupyter/jupyter.errors}
   \item Report bugs at \url{https://github.com/r-jupyter/jupyter.errors/issues}
 }

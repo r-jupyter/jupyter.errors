@@ -30,8 +30,7 @@ Two pieces make this work, and each is useful without the other:
   JupyterLab extension, shows the errors that end a cell as panels. The
   [xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel, 1.0.0 or later,
   gives it their structure: no R package is needed.
-- jupyter.errors, this package, shows errors from R: the last one again, and
-  those that code catches.
+- jupyter.errors, this package, shows the last error again, from R.
 
 ## Reading a panel
 
@@ -81,29 +80,6 @@ figure(
 It knows the last error that ended a cell since the package was loaded, so
 attach jupyter.errors at the top of the notebook.
 
-## Errors that code catches
-
-A loop over files should not stop at the first one that is missing, but you want
-to know about it. Give `show_error()` to `tryCatch()`:
-
-```{r}
-for (file in c("lyon.csv", "nantes.csv")) {
-  tryCatch(read_station(file), error = show_error)
-  message("Done with ", file)
-}
-```
-
-```{r, echo = FALSE, eval = TRUE}
-figure(
-  "loop",
-  "The output of the loop: a panel for lyon.csv, Done with lyon.csv, a panel for nantes.csv, Done with nantes.csv"
-)
-```
-
-Each error has its panel, and the loop goes on. The backtrace is there when the
-error carries it, as those of `cli::cli_abort()` and `rlang::abort()` do. Those of
-`stop()` don't.
-
 ## Without the extension
 
 Where the extension isn't installed, the kernel sends nothing more than usual, and
@@ -116,7 +92,7 @@ figure(
 )
 ```
 
-`last_error()` and `show_error()` show text there too.
+`last_error()` shows text there too.
 
 With the extension, `options(xeusr.error_data = FALSE)` goes back to text for the
 errors that end a cell. Panels are saved with the notebook, and come back when it

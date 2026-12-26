@@ -1,3 +1,5 @@
+# jupyter.errors (development version)
+
 # jupyter.errors 0.1.0
 
 First release: R errors as panels in Jupyter notebooks, for xeus-r 1.0.0 and

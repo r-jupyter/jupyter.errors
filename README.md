@@ -5,8 +5,7 @@ R errors as panels in notebooks of the
 error again, and errors that code catches.
 
 > [!NOTE]
-> Experimental, and not released. It needs the next release of xeus-r,
-> 1.0.0, and of hera, which are not out yet either.
+> Experimental, and not released yet. It needs xeus-r 1.0.0 and hera 1.0.0.
 
 The error that ends a cell shows as a panel without this package: the kernel
 gives its structure, and the

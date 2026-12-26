@@ -1,8 +1,8 @@
 # jupyter.errors <img src="man/figures/logo.png" align="right" height="139" alt="" />
 
 R errors as panels in notebooks of the
-[xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel, from R: the last
-error again, and errors that code catches.
+[xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel, and the last
+error again, from R.
 
 The error that ends a cell shows as a panel without this package: the kernel
 gives its structure, and the
@@ -11,8 +11,8 @@ JupyterLab extension shows it, the message and its causes on the left, the
 backtrace on the right.
 
 The article [Errors as
-panels](https://paon.science/jupyter.errors/articles/errors.html) shows them
-all.
+panels](https://paon.science/jupyter.errors/articles/errors.html) shows
+them.
 
 ## The last error, again
 
@@ -27,18 +27,6 @@ to it, once the cell has run again or its output is gone. It is known from
 when the package is loaded.
 
 ![last_error() in JupyterLab: the panel of the error of an earlier cell, with its message and its backtrace](man/figures/last_error.png)
-
-## Errors that code catches
-
-```r
-for (file in files) {
-  tryCatch(process(file), error = show_error)
-}
-```
-
-`show_error()` shows the panel of each error, and the loop goes on. The
-panel has the calls that led to the error when the error carries them, as
-those of `cli::cli_abort()` and `rlang::abort()` do.
 
 Frontends without the extension show text, as does R outside the kernel.
 

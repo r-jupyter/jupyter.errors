@@ -4,14 +4,15 @@ R errors as panels in notebooks of the
 [xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel, from R: the last
 error again, and errors that code catches.
 
-> [!NOTE]
-> Experimental, and not released yet. It needs xeus-r 1.0.0 and hera 1.0.0.
-
 The error that ends a cell shows as a panel without this package: the kernel
 gives its structure, and the
 [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors)
 JupyterLab extension shows it, the message and its causes on the left, the
 backtrace on the right.
+
+The article [Errors as
+panels](https://paon.science/jupyter.errors/articles/errors.html) shows them
+all.
 
 ## The last error, again
 
@@ -54,3 +55,5 @@ that code. The design is in
 ```r
 pak::pak("r-jupyter/jupyter.errors")
 ```
+
+It needs xeus-r 1.0.0 and hera 1.0.0, which are on conda-forge.

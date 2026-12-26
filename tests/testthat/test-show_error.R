@@ -9,6 +9,8 @@ test_that("show_error() shows a caught error, and the code goes on", {
   panel <- outputs[[1]]$data[[errors_mime_type]]
   expect_identical(panel$version, 1L)
   expect_identical(panel$evalue, "boom")
+  # No error output comes with it, for the extension to hide.
+  expect_true(outputs[[1]]$metadata[[errors_mime_type]]$standalone)
   # Caught: not the last error that ended a cell.
   expect_null(the$last_error)
 })

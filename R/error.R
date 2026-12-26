@@ -165,13 +165,18 @@ mime_bundle.jupyter_error <- function(
   ...
 ) {
   data <- list()
+  metadata <- list()
   if ("text/plain" %in% mimetypes) {
     data[["text/plain"]] <- paste(cli::ansi_strip(format(x)), collapse = "\n")
   }
   if (errors_mime_type %in% mimetypes) {
     data[[errors_mime_type]] <- json_nulls(unclass(x))
+    # The kernel's own panels replace the error output that comes with them.
+    # These come with none: the extension leaves what follows them alone, also
+    # an error with the same message.
+    metadata[[errors_mime_type]] <- list(standalone = TRUE)
   }
-  list(data = data, metadata = list())
+  list(data = data, metadata = metadata)
 }
 
 # The format has null where R doesn't know, such as the call of an error

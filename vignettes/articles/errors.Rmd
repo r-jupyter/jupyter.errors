@@ -33,8 +33,6 @@ Two pieces make this work, and each is useful without the other:
 - jupyter.errors, this package, shows errors from R: the last one again, and
   those that code catches.
 
-Neither is released yet. Their READMEs say how to install them.
-
 ## Reading a panel
 
 The message keeps the structure that its author gave it, with

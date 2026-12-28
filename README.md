@@ -40,8 +40,30 @@ that code. The design is in
 
 ## Installation
 
+jupyter.errors is on conda-forge, as `r-jupyter.errors`, and so is the
+JupyterLab extension that shows the panels, `jupyterlab-r-errors`. With
+[Pixi](https://pixi.sh), in a project that uses conda-forge:
+
+```bash
+pixi add xeus-r jupyterlab r-jupyter.errors jupyterlab-r-errors
+```
+
+or with conda:
+
+```bash
+conda install -c conda-forge xeus-r jupyterlab r-jupyter.errors jupyterlab-r-errors
+```
+
+For the development version, from R:
+
 ```r
 pak::pak("r-jupyter/jupyter.errors")
 ```
 
-It needs xeus-r 1.0.0 and hera 1.0.0, which are on conda-forge.
+It needs xeus-r 1.0.0 and hera 1.0.0, or later.
+
+In [JupyterLite](https://jupyterlite.readthedocs.io), both come from
+conda-forge too: add `r-jupyter.errors` to the environment of the kernel, and
+install `jupyterlab-r-errors` where you build the site.
+[r-jupyter/notebooks](https://github.com/r-jupyter/notebooks/blob/main/1.0.0/pixi.toml)
+is an example.

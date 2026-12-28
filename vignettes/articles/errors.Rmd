@@ -24,6 +24,11 @@ figure(
 )
 ```
 
+Try it in your browser, with nothing to install:
+
+[Open in JupyterLite](https://paon.science/notebooks/1.0.0/lab/index.html?path=errors.ipynb){.btn .btn-primary}
+[Open in Notebook.link](https://notebook.link/github/r-jupyter/notebooks/commit/53c1a2b606a6d93e674524b1d923eb073cb47326/?path=1.0.0/files/errors.ipynb){.btn .btn-outline-primary}
+
 Two pieces make this work, and each is useful without the other:
 
 - [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors), a

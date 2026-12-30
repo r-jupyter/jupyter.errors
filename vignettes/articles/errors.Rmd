@@ -14,13 +14,13 @@ figure <- function(name, alt) {
 }
 ```
 
-In JupyterLab, R errors can show as panels: the message on the left, and the
-calls that led to the error on the right.
+In JupyterLab, R errors can show as panels: the message first, and the calls that
+led to the error one click away.
 
 ```{r, echo = FALSE, eval = TRUE}
 figure(
   "cli",
-  "A cell that calls read_station(\"lyon.csv\"), and its error as a panel. On the left, the message and its two bullets, with the argument and the function in colour. On the right, the backtrace, with the cell and the line of the call"
+  "A cell that calls read_station(\"lyon.csv\"), and its error as a panel, with a red border on its left: the message and its two bullets, with the argument and the function in colour. At the right edge, a small arrow opens the backtrace"
 )
 ```
 
@@ -49,20 +49,50 @@ argument of `mutate()` failed, and R why, a typo:
 ```{r, echo = FALSE, eval = TRUE}
 figure(
   "chain",
-  "The error of a dplyr pipeline as a panel. On the left, Error in mutate(), then Caused by error: object 'heigth' not found. On the right, a backtrace of two calls, and a link, Show all 9 frames"
+  "The error of a dplyr pipeline as a panel. On the left, Error in mutate(), then Caused by error: object 'heigth' not found. On the right, the backtrace is open: a tree where the calls inside dplyr are folded, as 4 frames"
 )
 ```
 
-The backtrace has only the calls that lead from the cell to the error. Those
-written in the notebook come with their place, such as `In [2], line 12`.
-**Show all frames** gives the whole tree, for when the problem is deeper:
+The arrow at the right edge opens the backtrace. It is a tree, where only the way
+from the cell to the error is open at first. Calls written in the notebook come with
+their place, such as `In [2], line 12`. When the problem is deeper, open a folded
+call, or the whole tree with the icon next to the title. The eye shows the frames
+that rlang hides:
 
 ```{r, echo = FALSE, eval = TRUE}
 figure(
   "frames",
-  "The same panel after a click on Show all 9 frames: the calls inside dplyr, indented as a tree"
+  "The same panel with the whole tree unfolded: the calls inside dplyr, below mutate()"
 )
 ```
+
+Drag its border to make it wider. The arrow, still at the right edge, minimizes it
+again.
+
+### Finding a call
+
+Some backtraces are long. From 15 frames, a magnifier opens a search, by function,
+package or file, that looks in folded and hidden frames too:
+
+```{r, echo = FALSE, eval = TRUE}
+figure(
+  "search",
+  "The error of a ggplot2 plot. The search in its backtrace has aes, and 5 of 20 frames match: they are marked, and those that lead to them are faded"
+)
+```
+
+Escape closes the search, and stays at the call you went to.
+
+### Going to the code
+
+Places are links. A click on `In [2], line 12` goes to that line of the cell, and one
+on `helper.R:12` opens the file there. When the cell is gone, or was edited since it
+ran, the panel says so.
+
+### With the keyboard
+
+In the tree, the arrows move and fold, Enter shows a call whole, and Space goes to
+the code.
 
 ## The last error, again
 

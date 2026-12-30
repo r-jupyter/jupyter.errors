@@ -7,8 +7,8 @@ error again, from R.
 The error that ends a cell shows as a panel without this package: the kernel
 gives its structure, and the
 [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors)
-JupyterLab extension shows it, the message and its causes on the left, the
-backtrace on the right.
+JupyterLab extension shows it: the message and its causes, with the
+backtrace one click away.
 
 The article [Errors as
 panels](https://paon.science/jupyter.errors/articles/errors.html) shows
